@@ -20,32 +20,32 @@ This repository contains:
 
 Given an image:
 
-\[
+$$
 X \in \mathbb{R}^{H \times W \times 3}
-\]
+$$
 
 Predict a segmentation mask:
 
-\[
+$$
 Y \in \{0, 1, ..., C-1\}^{H \times W}
-\]
+$$
 
 Where:
 
-- \(H, W\) = height and width
-- \(C = 21\) classes (20 objects + background)
+- $(H, W)$ = height and width
+- $(C = 21)$ classes (20 objects + background)
 
 We train a model:
 
-\[
+$$
 f\_\theta(X) = \hat{Y}
-\]
+$$
 
 using **Sparse Categorical Cross-Entropy Loss**:
 
-\[
+$$
 \mathcal{L} = -\sum\_{c=1}^{C} y_c \log(\hat{y}\_c)
-\]
+$$
 
 ---
 
@@ -105,8 +105,8 @@ datasets/
 ## 1️⃣ Clone the repository
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-name>
+git clone https://github.com/DEmosus/U-Net-Semantic-Segmentation-on-VOC2012.git
+cd U-Net-Semantic-Segmentation-on-VOC2012
 ```
 
 ## 2️⃣ Create environment (recommended)
@@ -129,14 +129,14 @@ pip install tensorflow matplotlib numpy imageio
 In semantic segmentation, the model predicts a class label for each pixel.  
 The prediction is obtained by taking the **argmax** over the class probabilities:
 
-\[
+$$
 \hat{Y}_{i,j} = \arg\max_c \left( \hat{y}_{i,j,c} \right)
-\]
+$$
 
 Where:
 
-- \(\hat{y}\_{i,j,c}\) is the predicted probability for class \(c\) at pixel \((i,j)\).
-- \(\hat{Y}\_{i,j}\) is the predicted class index at pixel \((i,j)\).
+- $(\hat{y}\_{i,j,c})$ is the predicted probability for class $(c)$ at pixel $((i,j))$.
+- $(\hat{Y}\_{i,j})$ is the predicted class index at pixel $((i,j))$.
 
 ---
 
@@ -162,9 +162,9 @@ We visualize the following to qualitatively assess performance:
 
 - **He Initialization**
 
-\[
+$$
 Var(W) = \frac{2}{n\_{in}}
-\]
+$$
 
 Optimized for ReLU activations to maintain variance across layers.
 
